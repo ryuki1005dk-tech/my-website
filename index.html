@@ -8,516 +8,486 @@
 <title>適当に話そうぜ</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;color:#f1f5ff;
+ font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+ background:linear-gradient(rgba(3,8,22,.76),rgba(3,8,22,.94)),
+ url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1800")
+ center/cover fixed;min-height:100vh
 }
-
-body {
-  margin: 0;
-  color: #f1f5ff;
-  font-family: -apple-system, BlinkMacSystemFont,
-    "Helvetica Neue", sans-serif;
-  background:
-    linear-gradient(rgba(3,8,22,.76), rgba(3,8,22,.94)),
-    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1800")
-    center / cover fixed;
-  min-height: 100vh;
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+header{
+ padding:25px 20px;text-align:center;
+ border-bottom:1px solid #263650;
+ background:rgba(5,12,29,.8);
+ backdrop-filter:blur(14px)
 }
-
-button, input, textarea {
-  font: inherit;
+.logo{font-size:27px;font-weight:800;letter-spacing:2px}
+.subtitle{color:#9caec9;font-size:12px;margin-top:8px}
+main{width:min(900px,92%);margin:30px auto}
+h2{font-size:21px;margin-bottom:8px}
+.description,.muted{color:#aab8ce;font-size:13px;line-height:1.7}
+.panel{
+ padding:20px;background:rgba(7,15,32,.93);
+ border:1px solid #30415e;border-radius:17px;
+ box-shadow:0 15px 45px #0004;backdrop-filter:blur(15px);
+ margin-bottom:18px
 }
-
-button {
-  cursor: pointer;
+.hidden{display:none!important}
+.category-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:14px
 }
-
-header {
-  padding: 25px 20px;
-  text-align: center;
-  border-bottom: 1px solid #263650;
-  background: rgba(5, 12, 29, .75);
-  backdrop-filter: blur(14px);
+.category{
+ text-align:left;color:white;padding:22px 16px;min-height:120px;
+ border-radius:15px;border:1px solid #30415e;
+ background:rgba(10,20,42,.9);transition:.2s
 }
-
-.logo {
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: 2px;
+.category:hover{border-color:#65baff;transform:translateY(-2px)}
+.category .emoji{font-size:27px;display:block;margin-bottom:10px}
+.category small{display:block;color:#9eafc8;margin-top:7px;font-size:11px}
+input,textarea{
+ width:100%;color:white;background:rgba(2,8,21,.85);
+ border:1px solid #344966;border-radius:10px;
+ padding:13px;outline:none;margin-top:7px
 }
-
-.subtitle {
-  color: #9caec9;
-  font-size: 12px;
-  margin-top: 8px;
+input:focus,textarea:focus{border-color:#5caeff}
+textarea{resize:vertical;min-height:110px}
+label{display:block;font-size:13px;color:#c4d2e7;margin-top:15px}
+.primary,.tool-button,.back{
+ border:1px solid #385477;border-radius:10px;
+ padding:11px 14px;color:white;background:#142b4b
 }
-
-main {
-  width: min(900px, 92%);
-  margin: 35px auto;
+.primary{
+ width:100%;margin-top:15px;border:0;
+ background:linear-gradient(110deg,#176ac7,#368de9);
+ font-weight:bold
 }
-
-h2 {
-  font-size: 21px;
-  margin-bottom: 8px;
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.tool-button.active{background:#176ac7;border-color:#65baff}
+.back{color:#9ecbff;background:transparent;margin-bottom:16px}
+.post{
+ background:rgba(15,27,49,.94);border:1px solid #293d5b;
+ border-radius:13px;padding:16px;margin-bottom:12px;
+ overflow-wrap:anywhere
 }
-
-.description {
-  color: #aab8ce;
-  font-size: 13px;
-  margin-bottom: 24px;
-  line-height: 1.7;
+.post-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:12px}
+.post-name{font-weight:bold;color:#b9d9ff}
+.post-date{color:#8495ae;font-size:10px}
+.post-message{white-space:pre-wrap;line-height:1.7;font-size:14px}
+.post-actions{display:flex;gap:9px;margin-top:13px;flex-wrap:wrap}
+.post-actions button{
+ border:1px solid #344966;background:#0b1930;
+ color:#c9dcf5;border-radius:9px;padding:7px 11px
 }
-
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 14px;
+.post-actions button.liked{color:#ff9db6;border-color:#a95070}
+.empty{text-align:center;color:#8d9bb0;padding:28px 10px;font-size:13px}
+.section-title{font-size:17px;margin:25px 0 13px}
+.notice{
+ border:1px solid #344966;border-radius:10px;
+ background:#10213b;padding:12px;margin-bottom:9px;
+ font-size:13px
 }
-
-.category {
-  text-align: left;
-  color: white;
-  padding: 23px 17px;
-  min-height: 120px;
-  border-radius: 15px;
-  border: 1px solid #30415e;
-  background: rgba(10, 20, 42, .83);
-  transition: .2s;
-}
-
-.category:hover {
-  border-color: #65baff;
-  background: rgba(24, 47, 80, .95);
-  transform: translateY(-3px);
-}
-
-.category .emoji {
-  font-size: 27px;
-  display: block;
-  margin-bottom: 12px;
-}
-
-.category strong {
-  font-size: 16px;
-}
-
-.category small {
-  display: block;
-  color: #9eafc8;
-  margin-top: 7px;
-  font-size: 11px;
-}
-
-.panel {
-  padding: 23px;
-  background: rgba(7, 15, 32, .91);
-  border: 1px solid #30415e;
-  border-radius: 17px;
-  box-shadow: 0 15px 45px rgba(0,0,0,.25);
-  backdrop-filter: blur(15px);
-}
-
-.hidden {
-  display: none !important;
-}
-
-.back {
-  border: 0;
-  color: #9ecbff;
-  background: transparent;
-  padding: 0;
-  margin-bottom: 20px;
-}
-
-.board-title {
-  font-size: 24px;
-  margin: 0 0 8px;
-}
-
-.board-description {
-  color: #9eafc8;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-label {
-  display: block;
-  font-size: 13px;
-  color: #c4d2e7;
-  margin: 17px 0 8px;
-}
-
-input, textarea {
-  width: 100%;
-  color: white;
-  background: rgba(2, 8, 21, .85);
-  border: 1px solid #344966;
-  border-radius: 10px;
-  padding: 14px;
-  outline: none;
-}
-
-input:focus, textarea:focus {
-  border-color: #5caeff;
-  box-shadow: 0 0 0 2px rgba(75,160,255,.12);
-}
-
-textarea {
-  resize: vertical;
-  min-height: 115px;
-}
-
-.post-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 16px;
-  border: 0;
-  border-radius: 10px;
-  color: white;
-  font-weight: bold;
-  background: linear-gradient(110deg, #176ac7, #368de9);
-  box-shadow: 0 5px 20px rgba(30,110,220,.2);
-}
-
-.post-button:hover {
-  filter: brightness(1.15);
-}
-
-.posts-heading {
-  margin: 32px 0 15px;
-  font-size: 17px;
-}
-
-.post {
-  background: rgba(15, 27, 49, .92);
-  border: 1px solid #293d5b;
-  border-radius: 13px;
-  padding: 17px;
-  margin-bottom: 12px;
-  overflow-wrap: anywhere;
-}
-
-.post-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.post-name {
-  font-weight: bold;
-  color: #b9d9ff;
-}
-
-.post-date {
-  color: #8495ae;
-  font-size: 10px;
-}
-
-.post-message {
-  white-space: pre-wrap;
-  line-height: 1.7;
-  font-size: 14px;
-}
-
-.empty {
-  color: #8d9bb0;
-  text-align: center;
-  padding: 30px 10px;
-  font-size: 13px;
-}
-
-footer {
-  text-align: center;
-  padding: 30px 15px;
-  color: #72839e;
-  font-size: 11px;
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 22px 12px;
-  }
-
-  .logo {
-    font-size: 23px;
-  }
-
-  main {
-    margin: 25px auto;
-  }
-
-  .category-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .category {
-    padding: 17px 13px;
-    min-height: 112px;
-  }
-
-  .panel {
-    padding: 17px;
-  }
-
-  body {
-    background-attachment: scroll;
-  }
+footer{text-align:center;padding:30px 15px;color:#72839e;font-size:11px}
+@media(max-width:600px){
+ header{padding:22px 12px}
+ .logo{font-size:23px}
+ main{margin:22px auto}
+ .category-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+ .category{padding:16px 12px;min-height:110px}
+ .panel{padding:16px}
+ body{background-attachment:scroll}
 }
 </style>
 </head>
 
 <body>
-
 <header>
-  <div class="logo">🌏 適当に話そうぜ</div>
-  <div class="subtitle">
-    世界を眺めながら、自由に語り合おう。
-  </div>
+ <div class="logo">🌏 適当に話そうぜ</div>
+ <div class="subtitle">世界を眺めながら、自由に語り合おう。</div>
 </header>
 
 <main>
-
-<!-- トップページ -->
 <section id="home">
-  <h2>交流エリア</h2>
-  <p class="description">
-    話したいカテゴリーを選んで、気軽に書き込んでみよう。
-  </p>
+ <h2>交流エリア</h2>
+ <p class="description">話したいカテゴリーを選んで、気軽に書き込んでみよう。</p>
 
-  <div class="category-grid" id="categories"></div>
-</section>
-
-<!-- 掲示板ページ -->
-<section id="board" class="hidden">
-  <button class="back" onclick="goHome()">
-    ← カテゴリー一覧へ戻る
-  </button>
-
-  <div class="panel">
-    <h2 class="board-title" id="boardTitle"></h2>
-    <p class="board-description" id="boardDescription"></p>
-
-    <form id="postForm">
-      <label for="userName">名前</label>
-      <input
-        id="userName"
-        maxlength="20"
-        placeholder="名前を入力"
-        required
-      >
-
-      <label for="message">メッセージ</label>
-      <textarea
-        id="message"
-        maxlength="1000"
-        placeholder="自由に書き込んでみよう..."
-        required
-      ></textarea>
-
-      <button class="post-button" type="submit">
-        投稿する →
-      </button>
-    </form>
+ <div class="panel">
+  <label for="globalSearch">🔎 投稿を検索</label>
+  <input id="globalSearch" placeholder="キーワードを入力">
+  <div class="tools">
+   <button class="tool-button" onclick="searchAll()">検索する</button>
+   <button class="tool-button" onclick="showPopular()">🔥 人気投稿</button>
+   <button class="tool-button" onclick="showNotifications()">🔔 通知</button>
+   <button class="tool-button" onclick="showProfile()">👤 プロフィール</button>
   </div>
+  <div id="homeResults"></div>
+ </div>
 
-  <h3 class="posts-heading">みんなの書き込み</h3>
-  <div id="posts"></div>
+ <div class="category-grid" id="categories"></div>
 </section>
 
+<section id="board" class="hidden">
+ <button class="back" onclick="goHome()">← カテゴリー一覧へ戻る</button>
+ <div class="panel">
+  <h2 class="board-title" id="boardTitle"></h2>
+  <p class="description" id="boardDescription"></p>
+
+  <form id="postForm">
+   <label for="userName">名前（ニックネーム）</label>
+   <input id="userName" maxlength="20" placeholder="ニックネーム" required>
+
+   <label for="message">メッセージ</label>
+   <textarea id="message" maxlength="1000" placeholder="自由に書き込んでみよう..." required></textarea>
+   <button class="primary" type="submit">投稿する →</button>
+  </form>
+ </div>
+ <div class="tools">
+  <button class="tool-button active" onclick="setSort('new')">新着順</button>
+  <button class="tool-button" onclick="setSort('popular')">人気順</button>
+  <input id="boardSearch" placeholder="このカテゴリー内を検索" oninput="showPosts()">
+ </div>
+ <h3 class="section-title">投稿一覧</h3>
+ <div id="posts"></div>
+</section>
+
+<section id="other" class="hidden">
+ <button class="back" onclick="goHome()">← トップへ戻る</button>
+ <div class="panel">
+  <h2 id="otherTitle"></h2>
+  <div id="otherContent"></div>
+ </div>
+</section>
 </main>
 
-<footer>
-  適当に話そうぜ © 2026
-</footer>
+<footer>適当に話そうぜ © 2026</footer>
 
 <script>
-const areas = [
-  {
-    id: "travel",
-    icon: "✈️",
-    name: "旅行",
-    description: "旅の思い出や行ってみたい場所を語ろう。"
-  },
-  {
-    id: "chat",
-    icon: "💬",
-    name: "雑談",
-    description: "日常のことでも、何でも気軽に話そう。"
-  },
-  {
-    id: "hobby",
-    icon: "🎨",
-    name: "趣味",
-    description: "好きなことや夢中になっていること。"
-  },
-  {
-    id: "entertainment",
-    icon: "🎬",
-    name: "エンタメ",
-    description: "映画・アニメ・ゲームなどを語ろう。"
-  },
-  {
-    id: "world",
-    icon: "🌏",
-    name: "社会・世界",
-    description: "世界の出来事や社会について考えよう。"
-  },
-  {
-    id: "free",
-    icon: "⭐",
-    name: "自由",
-    description: "カテゴリーに縛られず自由に投稿！"
-  }
+const areas=[
+ {id:"travel",icon:"✈️",name:"旅行",description:"旅の思い出や行ってみたい場所を語ろう。"},
+ {id:"chat",icon:"💬",name:"雑談",description:"日常のことでも、何でも気軽に話そう。"},
+ {id:"hobby",icon:"🎨",name:"趣味",description:"好きなことや夢中になっていること。"},
+ {id:"entertainment",icon:"🎬",name:"エンタメ",description:"映画・アニメ・ゲームなどを語ろう。"},
+ {id:"world",icon:"🌏",name:"社会・世界",description:"世界の出来事や社会について考えよう。"},
+ {id:"free",icon:"⭐",name:"自由",description:"カテゴリーに縛られず自由に投稿！"}
 ];
 
-let currentArea = null;
+const keys={
+ posts:"talkSitePostsV1",
+ likes:"talkSiteLikesV1",
+ profile:"talkSiteProfileV1",
+ notices:"talkSiteNoticesV1"
+};
 
-const storageKey = "talkSitePostsV1";
+/*
+ 保存機能の窓口。
+ 今はlocalStorageを使用。
+ 将来サーバーを使うときは、この部分を
+ サーバー用の処理に置き換える設計。
+*/
+const dataStore={
+ async getPosts(){
+  return read(keys.posts,[]);
+ },
+ async savePosts(posts){
+  localStorage.setItem(keys.posts,JSON.stringify(posts));
+ },
+ async getLikes(){
+  return read(keys.likes,{});
+ },
+ async saveLikes(likes){
+  localStorage.setItem(keys.likes,JSON.stringify(likes));
+ },
+ async getProfile(){
+  return read(keys.profile,{name:""});
+ },
+ async saveProfile(profile){
+  localStorage.setItem(keys.profile,JSON.stringify(profile));
+ },
+ async getNotices(){
+  return read(keys.notices,[]);
+ },
+ async saveNotices(notices){
+  localStorage.setItem(keys.notices,JSON.stringify(notices));
+ }
+};
 
-function getPosts() {
-  try {
-    const data = JSON.parse(
-      localStorage.getItem(storageKey) || "[]"
-    );
-    return Array.isArray(data) ? data : [];
-  } catch {
-    return [];
-  }
+function read(key,fallback){
+ try{
+  const value=JSON.parse(localStorage.getItem(key));
+  return value ?? fallback;
+ }catch{return fallback;}
 }
 
-function savePosts(posts) {
-  localStorage.setItem(storageKey, JSON.stringify(posts));
+let currentArea=null;
+let currentSort="new";
+
+function el(id){return document.getElementById(id)}
+
+function showPage(page){
+ el("home").classList.add("hidden");
+ el("board").classList.add("hidden");
+ el("other").classList.add("hidden");
+ el(page).classList.remove("hidden");
+ window.scrollTo(0,0);
 }
 
-function showCategories() {
-  const container = document.getElementById("categories");
-
-  areas.forEach(area => {
-    const button = document.createElement("button");
-    button.className = "category";
-
-    const icon = document.createElement("span");
-    icon.className = "emoji";
-    icon.textContent = area.icon;
-
-    const title = document.createElement("strong");
-    title.textContent = area.name;
-
-    const description = document.createElement("small");
-    description.textContent = area.description;
-
-    button.append(icon, title, description);
-    button.addEventListener("click", () => openBoard(area.id));
-
-    container.appendChild(button);
-  });
+function showCategories(){
+ const container=el("categories");
+ container.replaceChildren();
+ areas.forEach(area=>{
+  const button=document.createElement("button");
+  button.className="category";
+  const icon=document.createElement("span");
+  icon.className="emoji";
+  icon.textContent=area.icon;
+  const title=document.createElement("strong");
+  title.textContent=area.name;
+  const desc=document.createElement("small");
+  desc.textContent=area.description;
+  button.append(icon,title,desc);
+  button.addEventListener("click",()=>openBoard(area.id));
+  container.append(button);
+ });
 }
 
-function openBoard(id) {
-  currentArea = areas.find(area => area.id === id);
-
-  if (!currentArea) return;
-
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("board").classList.remove("hidden");
-
-  document.getElementById("boardTitle").textContent =
-    currentArea.icon + " " + currentArea.name;
-
-  document.getElementById("boardDescription").textContent =
-    currentArea.description;
-
-  showPosts();
-  window.scrollTo(0, 0);
+async function openBoard(id){
+ currentArea=areas.find(a=>a.id===id);
+ if(!currentArea)return;
+ showPage("board");
+ el("boardTitle").textContent=currentArea.icon+" "+currentArea.name;
+ el("boardDescription").textContent=currentArea.description;
+ const profile=await dataStore.getProfile();
+ el("userName").value=profile.name||"";
+ el("boardSearch").value="";
+ currentSort="new";
+ await showPosts();
 }
 
-function goHome() {
-  document.getElementById("board").classList.add("hidden");
-  document.getElementById("home").classList.remove("hidden");
-  currentArea = null;
-  window.scrollTo(0, 0);
+function goHome(){
+ currentArea=null;
+ showPage("home");
 }
 
-function showPosts() {
-  const container = document.getElementById("posts");
-  container.replaceChildren();
-
-  const posts = getPosts()
-    .filter(post => post.area === currentArea.id)
-    .sort((a, b) => b.id - a.id);
-
-  if (posts.length === 0) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
-    empty.textContent = "まだ投稿はありません。最初の投稿をしてみよう！";
-    container.appendChild(empty);
-    return;
-  }
-
-  posts.forEach(post => {
-    const card = document.createElement("article");
-    card.className = "post";
-
-    const top = document.createElement("div");
-    top.className = "post-top";
-
-    const name = document.createElement("span");
-    name.className = "post-name";
-    name.textContent = post.name;
-
-    const date = document.createElement("span");
-    date.className = "post-date";
-    date.textContent = post.date;
-
-    const message = document.createElement("div");
-    message.className = "post-message";
-    message.textContent = post.message;
-
-    top.append(name, date);
-    card.append(top, message);
-    container.appendChild(card);
-  });
+function setSort(sort){
+ currentSort=sort;
+ showPosts();
 }
 
-document.getElementById("postForm")
-  .addEventListener("submit", function(event) {
-    event.preventDefault();
+async function showPosts(){
+ if(!currentArea)return;
+ const container=el("posts");
+ container.replaceChildren();
 
-    const name = document.getElementById("userName")
-      .value.trim();
+ const query=el("boardSearch").value.trim().toLowerCase();
+ const all=await dataStore.getPosts();
+ const likes=await dataStore.getLikes();
 
-    const message = document.getElementById("message")
-      .value.trim();
+ let posts=all.filter(p=>p.area===currentArea.id);
+ if(query){
+  posts=posts.filter(p=>
+   (p.name+" "+p.message).toLowerCase().includes(query)
+  );
+ }
+ if(currentSort==="popular"){
+  posts.sort((a,b)=>(likes[b.id]||0)-(likes[a.id]||0));
+ }else{
+  posts.sort((a,b)=>b.id-a.id);
+ }
 
-    if (!name || !message || !currentArea) return;
+ if(posts.length===0){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="投稿が見つかりませんでした。";
+  container.append(empty);
+  return;
+ }
 
-    const posts = getPosts();
+ posts.forEach(post=>container.append(makePostCard(post,likes)));
+}
 
-    posts.push({
-      id: Date.now(),
-      area: currentArea.id,
-      name: name,
-      message: message,
-      date: new Date().toLocaleString("ja-JP")
-    });
+function makePostCard(post,likes){
+ const card=document.createElement("article");
+ card.className="post";
 
-    try {
-      savePosts(posts);
-    } catch {
-      alert("保存できませんでした。");
-      return;
-    }
+ const top=document.createElement("div");
+ top.className="post-top";
+ const name=document.createElement("span");
+ name.className="post-name";
+ name.textContent=post.name;
+ const date=document.createElement("span");
+ date.className="post-date";
+ date.textContent=post.date;
+ top.append(name,date);
 
-    document.getElementById("message").value = "";
-    showPosts();
-  });
+ const message=document.createElement("div");
+ message.className="post-message";
+ message.textContent=post.message;
+
+ const actions=document.createElement("div");
+ actions.className="post-actions";
+
+ const like=document.createElement("button");
+ like.className="like-button";
+ like.textContent="♡ いいね "+(likes[post.id]||0);
+ like.addEventListener("click",()=>toggleLike(post.id));
+
+ const category=document.createElement("button");
+ const area=areas.find(a=>a.id===post.area);
+ category.textContent=area?area.name:"投稿";
+ category.disabled=true;
+
+ actions.append(like,category);
+ card.append(top,message,actions);
+ return card;
+}
+
+async function toggleLike(id){
+ const likes=await dataStore.getLikes();
+ likes[id]=(likes[id]||0)+1;
+ await dataStore.saveLikes(likes);
+ await addNotice("投稿にいいねしました。");
+ if(currentArea)await showPosts();
+}
+
+async function addNotice(message){
+ const notices=await dataStore.getNotices();
+ notices.unshift({
+  id:Date.now(),message,
+  date:new Date().toLocaleString("ja-JP")
+ });
+ await dataStore.saveNotices(notices.slice(0,50));
+}
+
+el("postForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentArea)return;
+
+ const name=el("userName").value.trim();
+ const message=el("message").value.trim();
+ if(!name||!message)return;
+
+ const profile=await dataStore.getProfile();
+ profile.name=name;
+ await dataStore.saveProfile(profile);
+
+ const posts=await dataStore.getPosts();
+ posts.push({
+  id:Date.now(),
+  area:currentArea.id,
+  name,
+  message,
+  date:new Date().toLocaleString("ja-JP")
+ });
+
+ try{
+  await dataStore.savePosts(posts);
+ }catch{
+  alert("保存できませんでした。");
+  return;
+ }
+
+ el("message").value="";
+ await addNotice("「"+currentArea.name+"」に投稿しました。");
+ await showPosts();
+});
+
+async function searchAll(){
+ const query=el("globalSearch").value.trim().toLowerCase();
+ const container=el("homeResults");
+ container.replaceChildren();
+ if(!query){
+  container.textContent="検索する言葉を入力してください。";
+  return;
+ }
+
+ const posts=await dataStore.getPosts();
+ const likes=await dataStore.getLikes();
+ const results=posts.filter(p=>
+  (p.name+" "+p.message).toLowerCase().includes(query)
+ ).sort((a,b)=>b.id-a.id);
+
+ if(!results.length){
+  container.textContent="該当する投稿はありません。";
+  return;
+ }
+
+ results.forEach(post=>container.append(makePostCard(post,likes)));
+}
+
+async function showPopular(){
+ showPage("other");
+ el("otherTitle").textContent="🔥 人気投稿";
+ const container=el("otherContent");
+ container.replaceChildren();
+
+ const posts=await dataStore.getPosts();
+ const likes=await dataStore.getLikes();
+ posts.sort((a,b)=>(likes[b.id]||0)-(likes[a.id]||0));
+
+ if(!posts.length){
+  container.textContent="まだ投稿はありません。";
+  return;
+ }
+ posts.forEach(post=>container.append(makePostCard(post,likes)));
+}
+
+async function showProfile(){
+ showPage("other");
+ el("otherTitle").textContent="👤 プロフィール";
+ const container=el("otherContent");
+ container.replaceChildren();
+
+ const profile=await dataStore.getProfile();
+ const label=document.createElement("label");
+ label.textContent="ニックネーム";
+ const input=document.createElement("input");
+ input.maxLength=20;
+ input.value=profile.name||"";
+ input.placeholder="ニックネームを入力";
+
+ const save=document.createElement("button");
+ save.className="primary";
+ save.textContent="プロフィールを保存";
+ save.addEventListener("click",async()=>{
+  await dataStore.saveProfile({name:input.value.trim()});
+  alert("プロフィールを保存しました。");
+ });
+
+ const note=document.createElement("p");
+ note.className="muted";
+ note.textContent="現在のプロフィールは、この端末のブラウザに保存されます。";
+
+ container.append(label,input,save,note);
+}
+
+async function showNotifications(){
+ showPage("other");
+ el("otherTitle").textContent="🔔 通知";
+ const container=el("otherContent");
+ container.replaceChildren();
+
+ const notices=await dataStore.getNotices();
+ if(!notices.length){
+  container.textContent="通知はまだありません。";
+  return;
+ }
+
+ notices.forEach(notice=>{
+  const item=document.createElement("div");
+  item.className="notice";
+  const message=document.createElement("div");
+  message.textContent=notice.message;
+  const date=document.createElement("small");
+  date.className="muted";
+  date.textContent=notice.date;
+  item.append(message,date);
+  container.append(item);
+ });
+}
 
 showCategories();
 </script>
-
 </body>
 </html>
