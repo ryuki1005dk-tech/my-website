@@ -4,91 +4,519 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
 <title>適当に話そうぜ</title>
+
 <style>
-body {
-  background: #f2f2f2;
-  color: #333;
-  font-family: sans-serif;
-  text-align: center;
-  padding: 25px 15px;
-}
-.box {
-  background: white;
-  padding: 20px;
-  border-radius: 15px;
-  max-width: 500px;
-  margin: 20px auto;
-}
-input, textarea, button {
-  width: 90%;
-  padding: 12px;
-  margin: 8px;
+* {
   box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #f1f5ff;
+  font-family: -apple-system, BlinkMacSystemFont,
+    "Helvetica Neue", sans-serif;
+  background:
+    linear-gradient(rgba(3,8,22,.76), rgba(3,8,22,.94)),
+    url("https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?w=1800")
+    center / cover fixed;
+  min-height: 100vh;
+}
+
+button, input, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+header {
+  padding: 25px 20px;
+  text-align: center;
+  border-bottom: 1px solid #263650;
+  background: rgba(5, 12, 29, .75);
+  backdrop-filter: blur(14px);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  color: #9caec9;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+main {
+  width: min(900px, 92%);
+  margin: 35px auto;
+}
+
+h2 {
+  font-size: 21px;
+  margin-bottom: 8px;
+}
+
+.description {
+  color: #aab8ce;
+  font-size: 13px;
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.category {
+  text-align: left;
+  color: white;
+  padding: 23px 17px;
+  min-height: 120px;
+  border-radius: 15px;
+  border: 1px solid #30415e;
+  background: rgba(10, 20, 42, .83);
+  transition: .2s;
+}
+
+.category:hover {
+  border-color: #65baff;
+  background: rgba(24, 47, 80, .95);
+  transform: translateY(-3px);
+}
+
+.category .emoji {
+  font-size: 27px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.category strong {
   font-size: 16px;
 }
-textarea { height: 100px; }
-button {
-  background: #333;
-  color: white;
-  border: none;
-  border-radius: 8px;
+
+.category small {
+  display: block;
+  color: #9eafc8;
+  margin-top: 7px;
+  font-size: 11px;
 }
+
+.panel {
+  padding: 23px;
+  background: rgba(7, 15, 32, .91);
+  border: 1px solid #30415e;
+  border-radius: 17px;
+  box-shadow: 0 15px 45px rgba(0,0,0,.25);
+  backdrop-filter: blur(15px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.back {
+  border: 0;
+  color: #9ecbff;
+  background: transparent;
+  padding: 0;
+  margin-bottom: 20px;
+}
+
+.board-title {
+  font-size: 24px;
+  margin: 0 0 8px;
+}
+
+.board-description {
+  color: #9eafc8;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #c4d2e7;
+  margin: 17px 0 8px;
+}
+
+input, textarea {
+  width: 100%;
+  color: white;
+  background: rgba(2, 8, 21, .85);
+  border: 1px solid #344966;
+  border-radius: 10px;
+  padding: 14px;
+  outline: none;
+}
+
+input:focus, textarea:focus {
+  border-color: #5caeff;
+  box-shadow: 0 0 0 2px rgba(75,160,255,.12);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 115px;
+}
+
+.post-button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 10px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(110deg, #176ac7, #368de9);
+  box-shadow: 0 5px 20px rgba(30,110,220,.2);
+}
+
+.post-button:hover {
+  filter: brightness(1.15);
+}
+
+.posts-heading {
+  margin: 32px 0 15px;
+  font-size: 17px;
+}
+
 .post {
-  background: #f5f5f5;
-  padding: 12px;
-  margin: 10px 0;
-  border-radius: 8px;
-  text-align: left;
+  background: rgba(15, 27, 49, .92);
+  border: 1px solid #293d5b;
+  border-radius: 13px;
+  padding: 17px;
+  margin-bottom: 12px;
   overflow-wrap: anywhere;
+}
+
+.post-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.post-name {
+  font-weight: bold;
+  color: #b9d9ff;
+}
+
+.post-date {
+  color: #8495ae;
+  font-size: 10px;
+}
+
+.post-message {
+  white-space: pre-wrap;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+.empty {
+  color: #8d9bb0;
+  text-align: center;
+  padding: 30px 10px;
+  font-size: 13px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: #72839e;
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 22px 12px;
+  }
+
+  .logo {
+    font-size: 23px;
+  }
+
+  main {
+    margin: 25px auto;
+  }
+
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .category {
+    padding: 17px 13px;
+    min-height: 112px;
+  }
+
+  .panel {
+    padding: 17px;
+  }
+
+  body {
+    background-attachment: scroll;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<h1>適当に話そうぜ</h1>
+<header>
+  <div class="logo">🌏 適当に話そうぜ</div>
+  <div class="subtitle">
+    世界を眺めながら、自由に語り合おう。
+  </div>
+</header>
 
-<div class="box">
-<h2>自由に投稿しよう！</h2>
-<input id="name" placeholder="名前（匿名OK）">
-<textarea id="message" placeholder="コメントを書いてね"></textarea>
-<button onclick="postMessage()">投稿する</button>
-</div>
+<main>
 
-<div class="box">
-<h2>みんなの投稿</h2>
-<div id="posts">まだ投稿はありません。</div>
-</div>
+<!-- トップページ -->
+<section id="home">
+  <h2>交流エリア</h2>
+  <p class="description">
+    話したいカテゴリーを選んで、気軽に書き込んでみよう。
+  </p>
+
+  <div class="category-grid" id="categories"></div>
+</section>
+
+<!-- 掲示板ページ -->
+<section id="board" class="hidden">
+  <button class="back" onclick="goHome()">
+    ← カテゴリー一覧へ戻る
+  </button>
+
+  <div class="panel">
+    <h2 class="board-title" id="boardTitle"></h2>
+    <p class="board-description" id="boardDescription"></p>
+
+    <form id="postForm">
+      <label for="userName">名前</label>
+      <input
+        id="userName"
+        maxlength="20"
+        placeholder="名前を入力"
+        required
+      >
+
+      <label for="message">メッセージ</label>
+      <textarea
+        id="message"
+        maxlength="1000"
+        placeholder="自由に書き込んでみよう..."
+        required
+      ></textarea>
+
+      <button class="post-button" type="submit">
+        投稿する →
+      </button>
+    </form>
+  </div>
+
+  <h3 class="posts-heading">みんなの書き込み</h3>
+  <div id="posts"></div>
+</section>
+
+</main>
+
+<footer>
+  適当に話そうぜ © 2026
+</footer>
 
 <script>
-function postMessage() {
-  const name = document.getElementById("name").value.trim() || "匿名";
-  const message = document.getElementById("message").value.trim();
+const areas = [
+  {
+    id: "travel",
+    icon: "✈️",
+    name: "旅行",
+    description: "旅の思い出や行ってみたい場所を語ろう。"
+  },
+  {
+    id: "chat",
+    icon: "💬",
+    name: "雑談",
+    description: "日常のことでも、何でも気軽に話そう。"
+  },
+  {
+    id: "hobby",
+    icon: "🎨",
+    name: "趣味",
+    description: "好きなことや夢中になっていること。"
+  },
+  {
+    id: "entertainment",
+    icon: "🎬",
+    name: "エンタメ",
+    description: "映画・アニメ・ゲームなどを語ろう。"
+  },
+  {
+    id: "world",
+    icon: "🌏",
+    name: "社会・世界",
+    description: "世界の出来事や社会について考えよう。"
+  },
+  {
+    id: "free",
+    icon: "⭐",
+    name: "自由",
+    description: "カテゴリーに縛られず自由に投稿！"
+  }
+];
 
-  if (!message) {
-    alert("コメントを入力してね！");
+let currentArea = null;
+
+const storageKey = "talkSitePostsV1";
+
+function getPosts() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(storageKey) || "[]"
+    );
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+function savePosts(posts) {
+  localStorage.setItem(storageKey, JSON.stringify(posts));
+}
+
+function showCategories() {
+  const container = document.getElementById("categories");
+
+  areas.forEach(area => {
+    const button = document.createElement("button");
+    button.className = "category";
+
+    const icon = document.createElement("span");
+    icon.className = "emoji";
+    icon.textContent = area.icon;
+
+    const title = document.createElement("strong");
+    title.textContent = area.name;
+
+    const description = document.createElement("small");
+    description.textContent = area.description;
+
+    button.append(icon, title, description);
+    button.addEventListener("click", () => openBoard(area.id));
+
+    container.appendChild(button);
+  });
+}
+
+function openBoard(id) {
+  currentArea = areas.find(area => area.id === id);
+
+  if (!currentArea) return;
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("board").classList.remove("hidden");
+
+  document.getElementById("boardTitle").textContent =
+    currentArea.icon + " " + currentArea.name;
+
+  document.getElementById("boardDescription").textContent =
+    currentArea.description;
+
+  showPosts();
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+  document.getElementById("board").classList.add("hidden");
+  document.getElementById("home").classList.remove("hidden");
+  currentArea = null;
+  window.scrollTo(0, 0);
+}
+
+function showPosts() {
+  const container = document.getElementById("posts");
+  container.replaceChildren();
+
+  const posts = getPosts()
+    .filter(post => post.area === currentArea.id)
+    .sort((a, b) => b.id - a.id);
+
+  if (posts.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "まだ投稿はありません。最初の投稿をしてみよう！";
+    container.appendChild(empty);
     return;
   }
 
-  const post = document.createElement("div");
-  post.className = "post";
+  posts.forEach(post => {
+    const card = document.createElement("article");
+    card.className = "post";
 
-  const author = document.createElement("strong");
-  author.textContent = name;
+    const top = document.createElement("div");
+    top.className = "post-top";
 
-  const content = document.createElement("p");
-  content.textContent = message;
+    const name = document.createElement("span");
+    name.className = "post-name";
+    name.textContent = post.name;
 
-  post.append(author, content);
+    const date = document.createElement("span");
+    date.className = "post-date";
+    date.textContent = post.date;
 
-  const posts = document.getElementById("posts");
-  if (posts.textContent === "まだ投稿はありません。") {
-    posts.textContent = "";
-  }
-  posts.prepend(post);
+    const message = document.createElement("div");
+    message.className = "post-message";
+    message.textContent = post.message;
 
-  document.getElementById("message").value = "";
+    top.append(name, date);
+    card.append(top, message);
+    container.appendChild(card);
+  });
 }
+
+document.getElementById("postForm")
+  .addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("userName")
+      .value.trim();
+
+    const message = document.getElementById("message")
+      .value.trim();
+
+    if (!name || !message || !currentArea) return;
+
+    const posts = getPosts();
+
+    posts.push({
+      id: Date.now(),
+      area: currentArea.id,
+      name: name,
+      message: message,
+      date: new Date().toLocaleString("ja-JP")
+    });
+
+    try {
+      savePosts(posts);
+    } catch {
+      alert("保存できませんでした。");
+      return;
+    }
+
+    document.getElementById("message").value = "";
+    showPosts();
+  });
+
+showCategories();
 </script>
 
 </body>
